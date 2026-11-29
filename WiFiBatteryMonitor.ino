@@ -1330,7 +1330,7 @@ void setup() {
   Serial.begin(115200);
   delay(200);
   Serial.println();
-  Serial.println(F("=== Мониторинг АКБ на ESP8266 NodeMCU v3 ==="));
+  Serial.println(F("=== Мониторинг АКБ на ESP8266 NodeMCU v0.0003a by R7KIN 2026 ==="));
   Serial.printf("[EEPROM] Инициализация области размером %d байт\n", EEPROM_SIZE);
 
   loadTimezoneFromEeprom();
