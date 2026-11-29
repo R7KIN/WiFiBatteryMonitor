@@ -1,10 +1,5 @@
 # WiFiBatteryMonitor
 
-<details>
-<summary>Необходимое железо</summary>
-
-</details>
-  
 ![Необходимое железо](wifibatterymonitor_lite_hardware.png)
 
 1) ESP8266 NodeMcu или аналог;
