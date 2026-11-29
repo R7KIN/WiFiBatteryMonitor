@@ -1,5 +1,8 @@
 # WiFiBatteryMonitor
 
+<details>
+<summary>**WiFi-мониторинг АКБ (Lite)**</summary>
+
 **WiFi-мониторинг АКБ (Lite)** - напряжение и заряд всех ваших аккумуляторов из любой точки, где есть интернет. Дом, офис, дача, авто, сигнализация, аварийный свет и резервное питание радиоаппаратуры - всё под контролем в пару кликов, без лишних поездок и внезапных разрядов.
 
 ![Необходимое железо](wifibatterymonitor_lite_hardware.png)
@@ -45,5 +48,7 @@ const String WRITE_API_KEY    = "**API_KEY**"; # Ключ записи данн�
 # Пример работы системы:
 
 ![Пример работы](wifibatterymon_sample_chart_20261127.png)
+
+</details>
 
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=R7KIN.WiFiBatteryMonitor)
