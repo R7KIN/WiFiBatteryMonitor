@@ -119,6 +119,9 @@ int lastPercent              = 0;
 unsigned long lastSampleTime = 0;
 unsigned long lastSendTime   = 0;
 
+bool rebootPending           = false;
+unsigned long rebootAtMs     = 0;
+
 // Оценка загрузки CPU (%) по доле активного времени в loop()
 unsigned long cpuWinStartUs  = 0;
 unsigned long cpuActiveUs    = 0;
@@ -723,6 +726,17 @@ void handleRoot() {
     "    cursor: pointer;\n"
     "  }\n"
     "  .edit-btn:hover { background: #f8fafc; }\n"
+    "  .danger-btn {\n"
+    "    padding: 6px 12px;\n"
+    "    border-radius: 6px;\n"
+    "    border: 1px solid #fecaca;\n"
+    "    background: #fef2f2;\n"
+    "    color: var(--danger);\n"
+    "    font-size: 0.86rem;\n"
+    "    font-weight: 600;\n"
+    "    cursor: pointer;\n"
+    "  }\n"
+    "  .danger-btn:hover { background: #fee2e2; }\n"
     "  .primary-btn {\n"
     "    padding: 6px 14px;\n"
     "    border-radius: 6px;\n"
@@ -864,6 +878,7 @@ void handleRoot() {
     "    </div>\n"
     "    <div class=\"settings-actions\">\n"
     "      <button type=\"button\" class=\"primary-btn\" onclick=\"saveSettings()\">Сохранить</button>\n"
+    "      <button type=\"button\" class=\"danger-btn\" id=\"rebootBtn\" onclick=\"rebootDevice()\">Перезагрузить</button>\n"
     "      <button type=\"button\" class=\"edit-btn\" onclick=\"toggleSettings()\">Закрыть</button>\n"
     "      <span class=\"save-note\" id=\"settingsStatus\"></span>\n"
     "    </div>\n"
@@ -1041,6 +1056,21 @@ void handleRoot() {
     "  } catch (e) {\n"
     "    statusEl.textContent = 'Ошибка связи';\n"
     "  }\n"
+    "}\n"
+    "\n"
+    "async function rebootDevice() {\n"
+    "  const btn = document.getElementById('rebootBtn');\n"
+    "  const statusEl = document.getElementById('settingsStatus');\n"
+    "  btn.disabled = true;\n"
+    "  statusEl.textContent = 'Перезагрузка модуля...';\n"
+    "  try {\n"
+    "    await fetch('/api/reboot', { method: 'POST', cache: 'no-store' });\n"
+    "  } catch (e) {\n"
+    "    // Соединение может оборваться сразу при перезапуске\n"
+    "  }\n"
+    "  setTimeout(() => {\n"
+    "    statusEl.textContent = 'Модуль перезагружается, подождите 5–10 сек...';\n"
+    "  }, 1000);\n"
     "}\n"
     "\n"
     "function fmtSec(sec) {\n"
@@ -1316,12 +1346,21 @@ void handleSaveSettings() {
               ",\"wifiReconnecting\":" + String(wifiReconnecting ? "true" : "false") + "}");
 }
 
+void handleReboot() {
+  Serial.println(F("[Система] Получен запрос /api/reboot, перезагрузка через 300 мс"));
+  server.sendHeader("Cache-Control", "no-store");
+  server.send(200, "application/json; charset=utf-8", "{\"ok\":true,\"rebooting\":true}");
+  rebootPending = true;
+  rebootAtMs = millis() + 300UL;
+}
+
 void setupWebServer() {
   server.on("/", HTTP_GET, handleRoot);
   server.on("/api/data", HTTP_GET, handleApiData);
   server.on("/api/wifi/scan", HTTP_GET, handleWifiScan);
   server.on("/api/settings", HTTP_POST, handleSaveSettings);
   server.on("/api/settings", HTTP_GET, handleSaveSettings);
+  server.on("/api/reboot", HTTP_POST, handleReboot);
   server.begin();
   Serial.println(F("Локальный веб-сервер запущен на порту 80"));
 }
@@ -1360,6 +1399,11 @@ void setup() {
 
 void loop() {
   unsigned long iterStartUs = micros();
+
+  if (rebootPending && (long)(millis() - rebootAtMs) >= 0) {
+    Serial.flush();
+    ESP.restart();
+  }
 
   server.handleClient();
 
