@@ -1,6 +1,6 @@
 # WiFiBatteryMonitor
 
-![WiFiBatteryMonitor](WiFiBatteryMonitor_v0.0022a.png)
+![WiFiBatteryMonitor](WiFiBatteryMonitor.jpg)
 
 Программа представляет собой прошивку для микроконтроллера ESP8266 NodeMCU, реализующую автономный узел телеметрии и контроля состояния аккумуляторной батареи (АКБ) с опциональным измерением температуры по шине 1-Wire (DS18B20), локальным веб-интерфейсом и облачной отправкой данных в ThingSpeak.
 
