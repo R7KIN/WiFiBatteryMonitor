@@ -23,7 +23,7 @@
 <details>
 <summary>Подключения, делитель напряжения, логика работы</summary>
 
-![Необходимое железо](wifibatterymonitor_lite_hardware.png)
+![Необходимое железо](wifibatterymonitor_hw.png)
 
 1) ESP8266 NodeMcu или аналог;
 2) Конденсатор 100...150 нФ (0,1...0,15 мкФ);
