@@ -70,7 +70,7 @@
 
 1. Подключите NodeMCU кабелем USB и посмотрите номер порта в Диспетчере устройств («Порты (COM и LPT)»). Появляется порт вида COM3 или COM4 (обычно на микросхеме CH340 или CP2102).
 
-2. Выполните полную очистку памяти. Откройте [Flash Download Tool](https://docs.espressif.com/projects/esp-test-tools/en/latest/esp32/production_stage/tools/flash_download_tool.html), выберите нужный COM-порт и нажмите кнопку очистки flash-памяти (Erase).
+2. Выполните полную очистку памяти. Откройте [Flash Download Tool](https://docs.espressif.com/projects/esp-test-tools/en/latest/esp32/production_stage/tools/flash_download_tool.html), выберите **SPI MODE: DIO** и **SPI SPEED: 40MHz**, выберите нужный COM-порт и нажмите кнопку очистки flash-памяти (Erase).
 
 3. На вкладке **SPIDownload** выберите файл .bin прошивки и поставьте чекбокс. Правее после @ укажите 0x00000, выберите нужный COM-порт, скорость (BAUD) 115200 и нажмите START.
 
