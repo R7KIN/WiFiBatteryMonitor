@@ -66,6 +66,8 @@
 
 **Способ 1: Windows — Flash Download Tool**
 
+![WiFiBatteryMonitor](Flash_Download_Tool.png)
+
 1.Подключите плату и проверьте COM-порт
 Подключите NodeMCU кабелем USB и посмотрите номер порта в Диспетчере устройств («Порты (COM и LPT)»). Появляется порт вида COM3 или COM4 (обычно на микросхеме CH340 или CP2102).
 
